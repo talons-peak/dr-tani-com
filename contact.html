@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self' https://formspree.io; connect-src 'self' https://formspree.io; frame-src https://www.google.com;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <title>Contact - Dr. John Tani Holistic Health</title>
+  <meta name="description" content="Contact Dr. Tani to schedule a holistic health consultation. Kinesiology, Chiropractic, Nutrition, Flower Essences, and Homeopathy.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- COMPONENT:navbar -->
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">Dr. <span>Tani</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto" aria-label="Main navigation">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <!-- /COMPONENT:navbar -->
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Reach out to schedule a consultation or ask a question.</p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+
+          <div class="col-md-6">
+            <h2>Send Us a Message</h2>
+
+            <form id="contactForm"
+                  action="https://formspree.io/f/YOUR_FORM_ID"
+                  method="POST"
+                  novalidate>
+
+              <input type="hidden" name="_subject" value="New message from DrTani.com">
+
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="website">Website (leave blank)</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="mb-3">
+                <label for="name" class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="name" name="name" required
+                       placeholder="Your full name"
+                       autocomplete="name">
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="email" name="email" required
+                       placeholder="your.email@example.com"
+                       autocomplete="email">
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone"
+                       placeholder="(801) 269-8989"
+                       autocomplete="tel">
+                <div class="invalid-feedback">Please enter a valid phone number.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="service" class="form-label">Service of Interest</label>
+                <select class="form-select" id="service" name="service">
+                  <option value="">Select a service (optional)</option>
+                  <option value="kinesiology">Kinesiology &amp; Genetic Nutrition</option>
+                  <option value="floralive">FlorAlive &amp; Flower Essences</option>
+                  <option value="chiropractic">Chiropractic</option>
+                  <option value="nutrition">Nutrition, Enzymes &amp; Amino Acids</option>
+                  <option value="homeopathy">Homeopathy</option>
+                  <option value="consultation">General Consultation</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="message" class="form-label">Message *</label>
+                <textarea class="form-control" id="message" name="message" required
+                          placeholder="Tell us about your health concerns or questions..."></textarea>
+                <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send Message</button>
+
+              <div class="form-success">
+                Thank you for your message! We'll get back to you within 24 hours.
+              </div>
+            </form>
+          </div>
+
+          <div class="col-md-6">
+            <div class="contact-info-card">
+              <h2>Get in Touch</h2>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon">&#128205;</span>
+                <div>
+                  <h4>Office Location</h4>
+                  <p>12226 S 1000 E<br>Suite #1<br>Draper, UT 84020</p>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon">&#128222;</span>
+                <div>
+                  <h4>Phone</h4>
+                  <p><a href="tel:+18012698989">(801) 269-8989</a></p>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon">&#9993;</span>
+                <div>
+                  <h4>Email</h4>
+                  <p><a href="mailto:askDrTani@gmail.com">askDrTani@gmail.com</a></p>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon">&#128336;</span>
+                <div>
+                  <h4>Office Hours</h4>
+                  <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+                     Saturday: 9:00 AM - 1:00 PM<br>
+                     Sunday: Closed</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card map-card">
+              <iframe
+                src="https://www.google.com/maps?q=12226+S+1000+E+Suite+1+Draper+UT+84020&output=embed"
+                width="100%"
+                height="350"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Dr. Tani Office Location - 12226 S 1000 E, Draper, UT">
+              </iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPONENT:footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-5 mb-4">
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h4>Dr. Tani</h4>
+        <p>Holistic health care combining ancient wisdom with modern science for your optimal wellness.</p>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Kinesiology</a></li>
+          <li><a href="services.html">Chiropractic</a></li>
+          <li><a href="services.html">Nutrition</a></li>
+          <li><a href="services.html">Homeopathy</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+18012698989">Phone: (801) 269-8989</a></li>
+          <li><a href="mailto:askDrTani@gmail.com">Email: askDrTani@gmail.com</a></li>
+          <li>12226 S 1000 E, Ste #1</li>
+          <li>Draper, UT 84020</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Dr. Tani. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+  <!-- /COMPONENT:footer -->
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

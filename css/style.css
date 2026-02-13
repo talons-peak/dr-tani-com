@@ -1,0 +1,625 @@
+/* ============================================================
+   DrTani.com - Main Stylesheet (Bootstrap 5.3.8 Override Layer)
+
+   ARCHITECTURE:
+   1. CSS Variables (design tokens)
+   2. Bootstrap overrides (body, links, typography)
+   3. Navbar brand overrides
+   4. Layout utilities (section-padding, section-header, etc.)
+   5. Button overrides
+   6. Hero & Page header
+   7. Card overrides
+   8. Services
+   9. Testimonials
+   10. Blog
+   11. Contact Form
+   12. Footer
+   13. Responsive breakpoints
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS VARIABLES (Design Tokens)
+   ------------------------------------------------------------ */
+:root {
+  --color-primary: #2d6a4f;
+  --color-primary-light: #40916c;
+  --color-primary-dark: #1b4332;
+  --color-accent: #b7943e;
+  --color-accent-light: #d4a84b;
+  --color-bg: #fafaf5;
+  --color-bg-alt: #f0efe6;
+  --color-white: #ffffff;
+  --color-text: #2c2c2c;
+  --color-text-light: #5a5a5a;
+  --color-border: #e0ddd4;
+  --color-error: #c0392b;
+  --color-success: #27ae60;
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --max-width: 1200px;
+  --border-radius: 8px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --transition: 0.3s ease;
+}
+
+/* ------------------------------------------------------------
+   2. BOOTSTRAP OVERRIDES (base element styles)
+   ------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* ------------------------------------------------------------
+   3. TYPOGRAPHY
+   ------------------------------------------------------------ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-primary-dark);
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin-bottom: var(--space-md);
+  color: var(--color-text-light);
+}
+
+/* ------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   ------------------------------------------------------------ */
+.section-padding {
+  padding: var(--space-3xl) 0;
+}
+
+.section-bg-alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.section-header p {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   5. NAVBAR & NAVIGATION (Bootstrap overrides)
+   ------------------------------------------------------------ */
+.navbar {
+  background-color: var(--color-white) !important;
+  box-shadow: var(--shadow);
+}
+
+.navbar-brand {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-primary-dark) !important;
+  font-weight: 700;
+}
+
+.navbar-brand span {
+  color: var(--color-accent);
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  position: relative;
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-primary) !important;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--transition);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   6. BUTTONS (Bootstrap overrides)
+   ------------------------------------------------------------ */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-light);
+  --bs-btn-hover-border-color: var(--color-primary-light);
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   7. HERO & PAGE HEADER
+   ------------------------------------------------------------ */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--color-white);
+  padding: var(--space-3xl) 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1 {
+  color: var(--color-white);
+  font-size: 2.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin-bottom: var(--space-xl);
+}
+
+.hero .btn-primary {
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-accent);
+  --bs-btn-hover-bg: var(--color-accent-light);
+  --bs-btn-hover-border-color: var(--color-accent-light);
+}
+
+.hero .btn-outline-primary {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-border-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-white);
+  --bs-btn-hover-border-color: var(--color-white);
+  --bs-btn-hover-color: var(--color-primary-dark);
+  --bs-btn-active-bg: var(--color-white);
+  --bs-btn-active-border-color: var(--color-white);
+  --bs-btn-active-color: var(--color-primary-dark);
+}
+
+.page-header {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  color: var(--color-white);
+  padding: var(--space-2xl) 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  color: var(--color-white);
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   8. CARDS (Bootstrap overrides)
+   ------------------------------------------------------------ */
+.card {
+  border: none;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.card-body {
+  padding: var(--space-xl);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.card h3 {
+  margin-bottom: var(--space-sm);
+}
+
+/* ------------------------------------------------------------
+   9. SERVICES
+   ------------------------------------------------------------ */
+.service-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.service-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.service-card-header {
+  background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+  color: var(--color-white);
+  padding: var(--space-lg);
+}
+
+.service-card-header h3 {
+  color: var(--color-white);
+  margin-bottom: 0;
+}
+
+.service-card-body {
+  padding: var(--space-xl);
+}
+
+.service-card-body ul {
+  margin: var(--space-md) 0;
+}
+
+.service-card-body li {
+  padding: var(--space-xs) 0;
+  padding-left: var(--space-lg);
+  position: relative;
+  color: var(--color-text-light);
+}
+
+.service-card-body li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.service-toggle {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--space-sm) 0;
+  font-size: 0.95rem;
+  transition: color var(--transition);
+}
+
+.service-toggle:hover {
+  color: var(--color-primary-light);
+}
+
+/* ------------------------------------------------------------
+   10. TESTIMONIALS
+   ------------------------------------------------------------ */
+.testimonial-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--space-3xl) var(--space-xl) var(--space-xl);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.testimonial-card::before {
+  content: '\201C';
+  font-size: 4rem;
+  color: var(--color-primary);
+  opacity: 0.2;
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-family: Georgia, serif;
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin-bottom: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.star-rating {
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+  font-size: 1.2rem;
+}
+
+/* ------------------------------------------------------------
+   11. BLOG
+   ------------------------------------------------------------ */
+.blog-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+
+.blog-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.blog-card-img {
+  height: 200px;
+  background-color: var(--color-bg-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+}
+
+.blog-card-content {
+  padding: var(--space-lg);
+}
+
+.blog-date {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--space-sm);
+}
+
+.blog-tag {
+  display: inline-block;
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+/* ------------------------------------------------------------
+   12. CONTACT FORM
+   ------------------------------------------------------------ */
+.form-label {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.form-control,
+.form-select {
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius);
+  font-family: var(--font-primary);
+  background-color: var(--color-white);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem rgba(45, 106, 79, 0.25);
+}
+
+textarea.form-control {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.form-success {
+  background-color: #e8f5e9;
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+  padding: var(--space-md);
+  border-radius: var(--border-radius);
+  text-align: center;
+  display: none;
+  margin-top: var(--space-md);
+}
+
+.contact-info-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow);
+}
+
+.contact-info-item {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  align-items: flex-start;
+}
+
+.contact-info-icon {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   13. FOOTER
+   ------------------------------------------------------------ */
+.footer {
+  background-color: var(--color-primary-dark);
+  color: rgba(255, 255, 255, 0.8);
+  padding: var(--space-2xl) 0 var(--space-lg);
+}
+
+.footer h4 {
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.footer p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer a:hover {
+  color: var(--color-accent);
+}
+
+.footer-links li {
+  margin-bottom: var(--space-sm);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--space-lg);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------------------
+   14. ABOUT PAGE
+   ------------------------------------------------------------ */
+.about-profile-card {
+  text-align: center;
+  padding: 3rem;
+}
+
+.about-photo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-lg);
+  object-fit: cover;
+}
+
+.about-subtitle {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.credential-list li {
+  padding: var(--space-xs) 0;
+  padding-left: var(--space-lg);
+  position: relative;
+  color: var(--color-text-light);
+}
+
+.credential-list li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   15. UTILITY CLASSES
+   ------------------------------------------------------------ */
+.cta-text {
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+}
+
+.blog-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-card {
+  margin-top: var(--space-lg);
+  padding: 0;
+  overflow: hidden;
+}
+
+.map-card iframe {
+  border: 0;
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   16. RESPONSIVE BREAKPOINTS
+   ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2.25rem; }
+  .hero h1 { font-size: 3rem; }
+}
+
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 3.5rem; }
+}
